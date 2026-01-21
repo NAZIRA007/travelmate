@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TravelMate</title>
+<style>
+body{margin:0;font-family:Arial,sans-serif;background:#f4efe9;}
+header{background:#e3d8cc;padding:30px;text-align:center;}
+header h1{margin:0;font-size:36px;}
+main{max-width:1100px;margin:auto;padding:20px;}
+.controls{display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap;}
+input,select,button{padding:10px;font-size:16px;}
+button{background:#9c8573;color:#fff;border:none;cursor:pointer;}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;}
+.card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,.1);}
+.card img{width:100%;height:170px;object-fit:cover;}
+.card .content{padding:15px;}
+.card h3{margin:0 0 5px 0;}
+footer{margin-top:40px;padding:20px;text-align:center;background:#e3d8cc;}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>TravelMate</h1>
+  <p>Find places, restaurants, and hotels worldwide</p>
+</header>
+
+<main>
+<div class="controls">
+  <input id="city" placeholder="City (e.g., Paris, New York, Tokyo...)">
+  <select id="type">
+    <option value="all">All</option>
+    <option value="place">Place</option>
+    <option value="restaurant">Restaurant</option>
+    <option value="hotel">Hotel</option>
+  </select>
+  <button onclick="search()">Search</button>
+</div>
+
+<div id="list" class="grid"></div>
+</main>
+
+<footer>
+TravelMate © 2026
+</footer>
+
+<script>
+const places = [
+  // Paris
+  {city:'paris',name:'Eiffel Tower',type:'place',price:'€25',rating:5,img:'https://images.pexels.com/photos/338515/pexels-photo-338515.jpeg'},
+  {city:'paris',name:'Le Jules Verne',type:'restaurant',price:'€120 per person',rating:5,img:'https://images.pexels.com/photos/262978/pexels-photo-262978.jpeg'},
+  {city:'paris',name:'Hotel Le Meurice',type:'hotel',price:'€450 per night',rating:5,img:'https://images.pexels.com/photos/261146/pexels-photo-261146.jpeg'},
+
+  // Rome
+  {city:'rome',name:'Colosseum',type:'place',price:'€18',rating:5,img:'https://images.pexels.com/photos/417173/pexels-photo-417173.jpeg'},
+  {city:'rome',name:'Rome Outdoor Cafe',type:'restaurant',price:'€40 per person',rating:4,img:'https://images.pexels.com/photos/3770289/pexels-photo-3770289.jpeg'},
+  {city:'rome',name:'Hotel in Historic Rome',type:'hotel',price:'€220 per night',rating:4,img:'https://images.pexels.com/photos/261395/pexels-photo-261395.jpeg'},
+
+  // London
+  {city:'london',name:'Big Ben',type:'place',price:'£30',rating:5,img:'https://images.pexels.com/photos/460672/pexels-photo-460672.jpeg'},
+  {city:'london',name:'London Bistro',type:'restaurant',price:'£45 per person',rating:5,img:'https://images.pexels.com/photos/262047/pexels-photo-262047.jpeg'},
+  {city:'london',name:'The Savoy Hotel',type:'hotel',price:'£550 per night',rating:5,img:'https://images.pexels.com/photos/261102/pexels-photo-261102.jpeg'},
+
+  // New York
+  {city:'new york',name:'Statue of Liberty',type:'place',price:'$22',rating:5,img:'https://images.pexels.com/photos/466675/pexels-photo-466675.jpeg'},
+  {city:'new york',name:'Fine Dining NYC',type:'restaurant',price:'$200 per person',rating:5,img:'https://images.pexels.com/photos/262045/pexels-photo-262045.jpeg'},
+  {city:'new york',name:'The Plaza Hotel',type:'hotel',price:'$600 per night',rating:5,img:'https://images.pexels.com/photos/261146/pexels-photo-261146.jpeg'},
+
+  // Tokyo
+  {city:'tokyo',name:'Tokyo Tower',type:'place',price:'¥1200',rating:5,img:'https://images.pexels.com/photos/358485/pexels-photo-358485.jpeg'},
+  {city:'tokyo',name:'Tokyo Sushi Restaurant',type:'restaurant',price:'¥30000 per person',rating:5,img:'https://images.pexels.com/photos/357756/pexels-photo-357756.jpeg'},
+  {city:'tokyo',name:'Park Hyatt Tokyo',type:'hotel',price:'¥80000 per night',rating:5,img:'https://images.pexels.com/photos/34516/pexels-photo-34516.jpeg'}
+];
+
+function search(){
+  const cityInput = document.getElementById('city').value.toLowerCase().trim();
+  const type = document.getElementById('type').value;
+  const list = document.getElementById('list');
+  list.innerHTML = '';
+
+  const result = places.filter(p=>{
+    // строгая проверка: ищем совпадение anywhere в city string
+    const cityMatch = p.city.includes(cityInput); 
+    const typeMatch = (type === 'all' || p.type === type);
+    return cityMatch && typeMatch;
+  });
+
+  if(result.length === 0){
+    list.innerHTML = '<p>No results found</p>';
+    return;
+  }
+
+  result.forEach(p=>{
+    list.innerHTML += `
+    <div class="card">
+      <img src="${p.img}">
+      <div class="content">
+        <h3>${p.name}</h3>
+        <p>Type: ${p.type}</p>
+        <p>Price: ${p.price} | ⭐ ${p.rating}</p>
+      </div>
+    </div>`;
+  });
+}
+</script>
+
+</body>
+</html>
